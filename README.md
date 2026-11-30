@@ -34,9 +34,7 @@ npx arlington-pdf-json-schema migrate legacy.schema.json
 npx arlington-pdf-json-schema audit-pdf document.pdf
 ```
 
-## Maintainer & Companion Tools
+## License & Maintainer
 
-Maintained by **Islam Ayoub** at the **Utilvo Document & Schema Engineering Lab** ([utilvo.com](https://utilvo.com)):
-- Live Zero-Upload Studio: https://utilvo.github.io/arlington-pdf-json-schema/
-- Full 560+ Object Interactive Arlington Inspector: [Utilvo Arlington PDF Model Explorer](https://utilvo.com/pdf-tools/arlington-pdf-model)
-- JSON Schema & JSON Formatter Studio: [Utilvo JSON Formatter & Validator](https://utilvo.com/web-dev/json-formatter-validator)
+Released under the [MIT License](./LICENSE). Maintained by Islam Ayoub ([Utilvo](https://utilvo.com)).
+- Interactive Web Studio: https://utilvo.github.io/arlington-pdf-json-schema/
