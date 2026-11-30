@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>arlington-pdf-json-schema — ISO 32000-2 Model-to-Schema Compiler &amp; Draft 2020-12 Validator</title>
+  <meta name="description" content="Compiles ISO 32000-2 Arlington PDF DOM TSV grammars into JSON Schema Draft 2020-12, validates JSON & PDF objects with RFC 6901 standard output, and migrates Draft-04/07 schemas to 2020-12." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none';" />
+  <link rel="stylesheet" href="./web/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge-top">JSON Schema Draft 2020-12 · Model-to-Schema · RFC 6901 Standard Output · Draft Migration</div>
+      <h1>arlington-pdf-json-schema Studio &amp; Validator</h1>
+      <p>
+        Open-source compiler, validator, and schema migrator (<code>npx arlington-pdf-json-schema</code>) translating <strong>ISO 32000-2 Arlington PDF DOM</strong> grammar tables into <strong>JSON Schema Draft 2020-12</strong>, with standard <code>flag</code> / <code>basic</code> validation output and automated Draft-04/07 to 2020-12 migration.
+      </p>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Studio tools">
+    <div class="tabs-inner" role="tablist">
+      <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="compiler">
+        1. Arlington TSV → JSON Schema 2020-12 Compiler
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="validator">
+        2. Draft 2020-12 Validator &amp; Live PDF Object Auditor
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="migrator">
+        3. Draft-04 / Draft-07 → 2020-12 Migrator &amp; Linter
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- TAB 1 -->
+    <section id="panel-compiler" class="tab-panel">
+      <div class="panel">
+        <div class="toolbar">
+          <label for="arlington-preset" style="margin:0;">ISO 32000-2 Grammar:</label>
+          <select id="arlington-preset" style="width:auto;">
+            <option value="Catalog">Catalog.tsv (Document Catalog)</option>
+            <option value="PageObject">PageObject.tsv (Page Dictionary)</option>
+            <option value="MarkInfo">MarkInfo.tsv (Tagged PDF Accessibility)</option>
+            <option value="ViewerPreferences">ViewerPreferences.tsv</option>
+          </select>
+          <label for="dialect-select" style="margin:0;">Target Dialect:</label>
+          <select id="dialect-select" style="width:auto;">
+            <option value="2020-12">JSON Schema Draft 2020-12</option>
+            <option value="draft-07">JSON Schema Draft-07</option>
+          </select>
+          <button type="button" id="btn-compile" class="btn btn-primary">Compile TSV → JSON Schema</button>
+          <button type="button" id="btn-download-schema" class="btn">Download .schema.json</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="tsv-input">12-Column Arlington TSV Grammar Input</label>
+            <textarea id="tsv-input" spellcheck="false"></textarea>
+          </div>
+          <div>
+            <label>Compiled JSON Schema Output</label>
+            <pre id="compiled-schema-output"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="panel-validator" class="tab-panel" hidden>
+      <div class="panel">
+        <div class="toolbar">
+          <button type="button" id="btn-validate" class="btn btn-primary">Validate Instance</button>
+          <button type="button" id="btn-load-invalid" class="btn">Test Invalid Instance (RFC 6901 Pointers)</button>
+          <input type="file" id="pdf-file-input" accept=".pdf" hidden />
+          <button type="button" id="btn-upload-pdf" class="btn">Extract &amp; Validate Local .PDF File</button>
+          <label for="val-output-format" style="margin:0;">Output Unit:</label>
+          <select id="val-output-format" style="width:auto;">
+            <option value="basic">basic (instanceLocation + keywordLocation)</option>
+            <option value="flag">flag ({ valid })</option>
+          </select>
+        </div>
+        <div id="val-status" class="status-banner status-pass" hidden></div>
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div>
+            <label for="val-schema-input">JSON Schema (Draft 2020-12 / Draft-07)</label>
+            <textarea id="val-schema-input" spellcheck="false"></textarea>
+          </div>
+          <div>
+            <label for="val-instance-input">JSON Instance (or Extracted PDF Catalog Dictionary)</label>
+            <textarea id="val-instance-input" spellcheck="false"></textarea>
+          </div>
+        </div>
+        <label>Official JSON Schema Standard Output (§12.4)</label>
+        <pre id="val-result-pre"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="panel-migrator" class="tab-panel" hidden>
+      <div class="panel">
+        <div class="toolbar">
+          <button type="button" id="btn-migrate" class="btn btn-primary">Migrate &amp; Lint → Draft 2020-12</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="legacy-schema-input">Legacy JSON Schema (Draft-04 / Draft-07)</label>
+            <textarea id="legacy-schema-input" spellcheck="false"></textarea>
+          </div>
+          <div>
+            <label>Migrated Draft 2020-12 Schema &amp; Lint Notes</label>
+            <pre id="migrated-schema-output"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;">
+      <div>
+        <strong>arlington-pdf-json-schema (v1.0.0)</strong> — Released under the <strong>MIT License</strong>.<br />
+        Maintained by the <a href="https://utilvo.com" target="_blank" rel="noopener">Utilvo Document &amp; Schema Engineering Lab</a>.
+      </div>
+      <div>
+        Source &amp; CLI: <a href="https://github.com/utilvo/arlington-pdf-json-schema" target="_blank" rel="noopener">github.com/utilvo/arlington-pdf-json-schema</a> ·
+        Interactive Arlington Explorer: <a href="https://utilvo.com/pdf-tools/arlington-pdf-model" target="_blank" rel="noopener">Utilvo Arlington PDF Model</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./web/app.js"></script>
+</body>
+</html>

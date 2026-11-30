@@ -1,0 +1,44 @@
+{
+  "name": "arlington-pdf-json-schema",
+  "version": "1.0.0",
+  "description": "Model-to-schema compiler translating ISO 32000-2 Arlington PDF DOM TSV grammars into JSON Schema Draft 2020-12, with a zero-dependency Draft 2020-12 validator (RFC 6901 flag/basic output) and Draft-04/07 migrator.",
+  "type": "module",
+  "main": "./src/index.js",
+  "bin": {
+    "arlington-pdf-json-schema": "src/cli.js"
+  },
+  "files": [
+    "src/",
+    "LICENSE",
+    "SECURITY.md",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/arlington.test.js"
+  },
+  "keywords": [
+    "json-schema",
+    "draft-2020-12",
+    "model-to-schema",
+    "arlington-pdf-model",
+    "iso-32000-2",
+    "pdf",
+    "validator",
+    "schema-migration",
+    "linter"
+  ],
+  "author": {
+    "name": "Islam Ayoub (Utilvo Document & Schema Engineering Lab)",
+    "email": "info@utilvo.com",
+    "url": "https://utilvo.com"
+  },
+  "license": "MIT",
+  "homepage": "https://utilvo.com/pdf-tools/arlington-pdf-model",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/utilvo/arlington-pdf-json-schema.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
